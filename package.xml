@@ -25,16 +25,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 <package format="3">
-  <name>jimmbot_gazebo</name>
+  <name>comb_simulation</name>
   <version>0.1.0</version>
-  <description>mhRobotics jimmBOT Simulator bringup</description>
+  <description>Gazebo worlds and Comb Rover V1 simulation launch</description>
 
   <author email="m.halimi@gmail.com">Mergim Halimi</author>
 
   <maintainer email="m.halimi@gmail.com">Mergim Halimi</maintainer>
 
-  <url type="website">www.mergimhalimi.com</url>
-  <url type="repository">https://github.com/mh-Robotics/jimmbot_gazebo</url>
+  <url type="website">https://robotics.supersonicbee.com</url>
+  <url type="repository">https://github.com/SupersonicBeeRobotics/comb_simulation</url>
 
   <license>MIT</license>
 
@@ -42,8 +42,8 @@ SOFTWARE.
 
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
-  <exec_depend>jimmbot_controller</exec_depend>
-  <exec_depend>jimmbot_description</exec_depend>
+  <exec_depend>comb_controllers</exec_depend>
+  <exec_depend>comb_description</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>gz_ros2_control</exec_depend>

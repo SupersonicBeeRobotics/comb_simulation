@@ -6,7 +6,7 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    """Spawn jimmbot robot into Gazebo Sim world."""
+    """Spawn comb robot into Gazebo Sim world."""
     robot_namespace = LaunchConfiguration('robot_namespace')
     x = LaunchConfiguration('x')
     y = LaunchConfiguration('y')
@@ -21,7 +21,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument(
             'robot_namespace',
-            default_value='jimmbot',
+            default_value='comb_robot',
             description='Entity name used when spawning the robot in Gazebo.',
         ),
         DeclareLaunchArgument('x', default_value='0.0', description='X position'),
