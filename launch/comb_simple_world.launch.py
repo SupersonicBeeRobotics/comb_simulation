@@ -17,6 +17,7 @@ def generate_launch_description():
     z = LaunchConfiguration('z')
     yaw = LaunchConfiguration('yaw')
     world_path = LaunchConfiguration('world_path')
+    world_name = LaunchConfiguration('world_name')
     headless = LaunchConfiguration('headless')
     bridge_sensors = LaunchConfiguration('bridge_sensors')
     start_controllers = LaunchConfiguration('start_controllers')
@@ -54,12 +55,17 @@ def generate_launch_description():
         DeclareLaunchArgument('robot_namespace', default_value='comb_robot'),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
-        DeclareLaunchArgument('z', default_value='1.0'),
+        DeclareLaunchArgument('z', default_value='0.25'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
         DeclareLaunchArgument(
             'world_path',
             default_value=default_world_path,
             description='Path to the Gazebo world SDF file.',
+        ),
+        DeclareLaunchArgument(
+            'world_name',
+            default_value='default',
+            description='World name inside the SDF file.',
         ),
         DeclareLaunchArgument(
             'headless',
@@ -128,24 +134,6 @@ def generate_launch_description():
             parameters=[{'config_file': bridge_config}],
             condition=IfCondition(bridge_sensors),
         ),
-        Node(
-            package='ros_gz_bridge',
-            executable='parameter_bridge',
-            name='comb_joint_state_bridge',
-            output='screen',
-            arguments=[[
-                '/world/default/model/',
-                robot_namespace,
-                '/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model',
-            ]],
-            remappings=[
-                (
-                    ['/world/default/model/', robot_namespace, '/joint_state'],
-                    'joint_states',
-                ),
-            ],
-            condition=IfCondition(bridge_sensors),
-        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(spawn_launch),
             launch_arguments={
@@ -154,7 +142,7 @@ def generate_launch_description():
                 'y': y,
                 'z': z,
                 'yaw': yaw,
-                'world_name': 'default',
+                'world_name': world_name,
             }.items(),
         ),
         IncludeLaunchDescription(
