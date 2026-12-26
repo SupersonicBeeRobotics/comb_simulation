@@ -1,0 +1,5 @@
+controller_manager:
+  ros__parameters:
+    # Match the physics step of the worlds (0.004 s => 250 Hz).
+    update_rate: 250
+    use_sim_time: true

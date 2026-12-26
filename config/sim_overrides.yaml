@@ -1,0 +1,9 @@
+# Loaded after controllers.yaml of comb_controllers.
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+comb_velocity_controller:
+  ros__parameters:
+    # Skid-steer slip, calibrated against the Gazebo ground truth heading.
+    wheel_separation_multiplier: 1.09

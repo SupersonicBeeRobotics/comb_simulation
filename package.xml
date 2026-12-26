@@ -27,7 +27,7 @@ SOFTWARE.
 <package format="3">
   <name>comb_simulation</name>
   <version>0.1.0</version>
-  <description>Gazebo worlds and Comb Rover V1 simulation launch</description>
+  <description>Comb Rover in Gazebo: sensors, simulation tuning and launch</description>
 
   <author email="m.halimi@gmail.com">Mergim Halimi</author>
 
@@ -47,6 +47,9 @@ SOFTWARE.
   <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>gz_ros2_control</exec_depend>
+  <exec_depend>comb_viz</exec_depend>
+  <exec_depend>sbrobotics_worlds</exec_depend>
+  <exec_depend>xacro</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
