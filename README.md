@@ -1,9 +1,19 @@
-# Comb simulation
+# Comb Simulation
 
-Gazebo Ionic worlds, server configuration, ROS sensor bridge settings and the existing Comb Rover V1 launch files. The V1 description and controller configuration are separate dependencies. The headless entry point is:
+Gazebo simulation of the Comb Rover. Not needed on the robot computer.
+
+## Usage
 
 ```bash
+ros2 launch comb_simulation comb_simple_world.launch.py
 ros2 launch comb_simulation comb_empty_world.launch.py headless:=true
 ```
 
-The build baseline checks installed resources. Dynamic motion, odometry and TF validation belong to the simulation phase.
+The `comb_robot` dev container clones and builds this repository.
+
+## Files
+
+- **launch/**: Empty and simple world launch files, and robot spawning
+- **media/worlds/**: World files
+- **config/sensor_bridge.yaml**: Gazebo to ROS topic bridge
+- **config/server.config**: Gazebo server configuration
