@@ -34,7 +34,7 @@
     <sensor name="kinect_front_rgb" type="camera">
       <always_on>true</always_on>
       <update_rate>${camera_rate}</update_rate>
-      <frame_id>kinect_front_link</frame_id>
+      <frame_id>kinect_front_optical</frame_id>
       <topic>/kinect_front/rgb/image_raw</topic>
       <camera>
         <horizontal_fov>${60.0*3.14/180.0}</horizontal_fov>
@@ -75,7 +75,7 @@
     <sensor name="kinect_back_rgb" type="camera">
       <always_on>true</always_on>
       <update_rate>${camera_rate}</update_rate>
-      <frame_id>kinect_back_link</frame_id>
+      <frame_id>kinect_back_optical</frame_id>
       <topic>/kinect_back/rgb/image_raw</topic>
       <camera>
         <horizontal_fov>${60.0*3.14/180.0}</horizontal_fov>
@@ -120,7 +120,8 @@
           </horizontal>
         </scan>
         <range>
-          <min>0.10</min>
+          <!-- The Wi-Fi antennas stand 0.2 m beside the lidar -->
+          <min>0.30</min>
           <max>16.0</max>
           <resolution>0.01</resolution>
         </range>

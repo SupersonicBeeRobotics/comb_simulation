@@ -18,9 +18,11 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument('world', default_value='simple',
-                              description='World of sbrobotics_worlds: simple or empty'),
+                              description='World of sbrobotics_worlds: simple, room or empty'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='false', description='Also open RViz'),
+        DeclareLaunchArgument('ekf', default_value='false',
+                              description='Combine wheel odometry and IMU'),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
         DeclareLaunchArgument('z', default_value='0.25'),
@@ -63,6 +65,8 @@ def generate_launch_description():
             PathJoinSubstitution([FindPackageShare('comb_controllers'), 'launch', 'controllers.launch.py']),
             launch_arguments={
                 'overrides': PathJoinSubstitution([share, 'config', 'sim_overrides.yaml']),
+                'ekf': LaunchConfiguration('ekf'),
+                'use_sim_time': 'true',
             }.items(),
         ),
         IncludeLaunchDescription(
