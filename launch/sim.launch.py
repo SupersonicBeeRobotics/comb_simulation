@@ -1,12 +1,25 @@
-"""Comb in Gazebo with the same controllers as on the robot."""
+"""Comb in Gazebo with the same controllers as on the robot.
+
+With can_interface:=vcan0 the commands go through CAN and the simulated IO board, as on the
+robot. Without it, ros2_control moves the wheels directly.
+"""
 import os
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
 from launch.conditions import IfCondition, UnlessCondition
-from launch.substitutions import EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import (
+    EnvironmentVariable, LaunchConfiguration, PathJoinSubstitution, PythonExpression)
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
+
+# Motors 1 to 4 of the IO board.
+WHEEL_JOINTS = [
+    'wheel_axis_front_left_to_wheel_front_left',
+    'wheel_axis_front_right_to_wheel_front_right',
+    'wheel_axis_back_left_to_wheel_back_left',
+    'wheel_axis_back_right_to_wheel_back_right',
+]
 
 
 def generate_launch_description():
@@ -16,11 +29,16 @@ def generate_launch_description():
     world_file = PathJoinSubstitution([worlds, 'worlds', [world, '.sdf']])
     gazebo = PathJoinSubstitution([FindPackageShare('ros_gz_sim'), 'launch', 'gz_sim.launch.py'])
 
+    can_interface = LaunchConfiguration('can_interface')
+    over_can = PythonExpression(["'", can_interface, "' != ''"])
+
     return LaunchDescription([
         DeclareLaunchArgument('world', default_value='simple',
                               description='World of sbrobotics_worlds: simple, room or empty'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='false', description='Also open RViz'),
+        DeclareLaunchArgument('can_interface', default_value='',
+                              description='For example vcan0: drive through the simulated IO board'),
         DeclareLaunchArgument('ekf', default_value='false',
                               description='Combine wheel odometry and IMU'),
         DeclareLaunchArgument('x', default_value='0.0'),
@@ -42,7 +60,10 @@ def generate_launch_description():
             PathJoinSubstitution([FindPackageShare('comb_description'), 'launch', 'description.launch.py']),
             launch_arguments={
                 'xacro_file': PathJoinSubstitution([share, 'urdf', 'robot_gz.urdf.xacro']),
-                'hardware_plugin': 'gz_ros2_control/GazeboSimSystem',
+                'hardware_plugin': PythonExpression([
+                    "'sbrobotics_control/IoBoardSystem' if ", over_can,
+                    " else 'gz_ros2_control/GazeboSimSystem'"]),
+                'can_interface': can_interface,
                 'use_sim_time': 'true',
             }.items(),
         ),
@@ -60,6 +81,22 @@ def generate_launch_description():
             name='comb_sensor_bridge',
             output='screen',
             parameters=[{'config_file': PathJoinSubstitution([share, 'config', 'sensor_bridge.yaml'])}],
+        ),
+        Node(
+            package='sbrobotics_simulated_io_board',
+            executable='simulated_board',
+            output='screen',
+            condition=IfCondition(over_can),
+            arguments=[can_interface, 'comb_robot', *WHEEL_JOINTS],
+        ),
+        # Without CAN, the controller manager runs inside Gazebo.
+        Node(
+            package='controller_manager',
+            executable='ros2_control_node',
+            output='screen',
+            condition=IfCondition(over_can),
+            parameters=[{'update_rate': 100, 'use_sim_time': True}],
+            remappings=[('~/robot_description', '/robot_description')],
         ),
         IncludeLaunchDescription(
             PathJoinSubstitution([FindPackageShare('comb_controllers'), 'launch', 'controllers.launch.py']),

@@ -10,6 +10,13 @@ ros2 launch comb_simulation sim.launch.py world:=empty gui:=false
 ros2 launch comb_simulation sim.launch.py rviz:=true
 ```
 
+To drive through CAN and the simulated IO board, as on the robot:
+
+```bash
+bash comb_robot/scripts/setup.sh can   # once after every container start
+ros2 launch comb_simulation sim.launch.py can_interface:=vcan0
+```
+
 The `comb_robot` dev container clones and builds this repository.
 
 ## Files

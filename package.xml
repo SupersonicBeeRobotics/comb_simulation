@@ -43,6 +43,9 @@ SOFTWARE.
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>comb_controllers</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>sbrobotics_control</exec_depend>
+  <exec_depend>sbrobotics_simulated_io_board</exec_depend>
   <exec_depend>comb_description</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>

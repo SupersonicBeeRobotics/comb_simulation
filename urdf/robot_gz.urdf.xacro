@@ -195,11 +195,40 @@
     <maxVel>0.1</maxVel>
   </gazebo>
 
-  <gazebo>
-    <plugin filename="libgz_ros2_control-system.so"
-      name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-      <parameters>$(find comb_simulation)/config/controller_manager.yaml</parameters>
+  <!-- Either ros2_control moves the joints directly, or the simulated IO board moves the wheels
+       through Gazebo topics and ros2_control only talks CAN. -->
+  <xacro:macro name="board_wheel" params="joint">
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>${joint}</joint_name>
     </plugin>
+  </xacro:macro>
+  <xacro:macro name="fixed_camera" params="joint">
+    <plugin filename="gz-sim-joint-position-controller-system"
+      name="gz::sim::systems::JointPositionController">
+      <joint_name>${joint}</joint_name>
+      <use_velocity_commands>true</use_velocity_commands>
+    </plugin>
+  </xacro:macro>
+
+  <gazebo>
+    <xacro:unless value="${hardware_plugin == io_board_plugin}">
+      <plugin filename="libgz_ros2_control-system.so"
+        name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find comb_simulation)/config/controller_manager.yaml</parameters>
+      </plugin>
+    </xacro:unless>
+    <xacro:if value="${hardware_plugin == io_board_plugin}">
+      <xacro:board_wheel joint="wheel_axis_front_left_to_wheel_front_left" />
+      <xacro:board_wheel joint="wheel_axis_front_right_to_wheel_front_right" />
+      <xacro:board_wheel joint="wheel_axis_back_left_to_wheel_back_left" />
+      <xacro:board_wheel joint="wheel_axis_back_right_to_wheel_back_right" />
+      <xacro:fixed_camera joint="chassis_to_kinect_front" />
+      <xacro:fixed_camera joint="chassis_to_kinect_back" />
+      <plugin filename="gz-sim-joint-state-publisher-system"
+        name="gz::sim::systems::JointStatePublisher">
+        <topic>/model/comb_robot/joint_state</topic>
+      </plugin>
+    </xacro:if>
   </gazebo>
 
 </robot>
